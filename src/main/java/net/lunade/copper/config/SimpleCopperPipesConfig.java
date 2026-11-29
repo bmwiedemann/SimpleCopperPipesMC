@@ -1,23 +1,15 @@
 package net.lunade.copper.config;
 
-import net.frozenblock.lib.config.api.instance.Config;
-import net.frozenblock.lib.config.api.instance.json.JsonConfig;
-import net.frozenblock.lib.config.api.instance.json.JsonType;
-import net.frozenblock.lib.config.api.registry.ConfigRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 import net.frozenblock.lib.config.api.sync.annotation.EntrySyncData;
-import net.lunade.copper.SimpleCopperPipesSharedConstants;
 
 public final class SimpleCopperPipesConfig {
 
-    public static final Config<SimpleCopperPipesConfig> INSTANCE = ConfigRegistry.register(
-            new JsonConfig<>(
-                    SimpleCopperPipesSharedConstants.MOD_ID,
-                    SimpleCopperPipesConfig.class,
-                    JsonType.JSON5,
-                    null,
-                    null
-            )
-    );
+    /**
+     * FrozenLib is optional: it does not load on Forge through Sinytra Connector.
+     * Without it the config is read from a plain JSON file and is not synced to clients.
+     */
+    public static final boolean HAS_FROZENLIB = FabricLoader.getInstance().isModLoaded("frozenlib");
 
     @EntrySyncData("openableFittings")
     public boolean openableFittings = false;
@@ -44,16 +36,17 @@ public final class SimpleCopperPipesConfig {
     public boolean carrySmoke = true;
 
     public static SimpleCopperPipesConfig get() {
-        return INSTANCE.config();
+        return HAS_FROZENLIB ? FrozenLibConfig.INSTANCE.config() : StandaloneConfig.get();
     }
 
     public static SimpleCopperPipesConfig get(boolean real) {
+        if (!HAS_FROZENLIB) return StandaloneConfig.get();
         if (real)
-            return INSTANCE.instance();
-        return INSTANCE.config();
+            return FrozenLibConfig.INSTANCE.instance();
+        return FrozenLibConfig.INSTANCE.config();
     }
 
     public static SimpleCopperPipesConfig getWithSync() {
-        return INSTANCE.configWithSync();
+        return HAS_FROZENLIB ? FrozenLibConfig.INSTANCE.configWithSync() : StandaloneConfig.get();
     }
 }

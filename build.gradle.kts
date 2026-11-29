@@ -1,3 +1,9 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.io.FilterReader
+import java.io.Reader
+import java.io.StringReader
+
 plugins {
 	id("fabric-loom") version("1.8.+")
 	id("org.quiltmc.gradle.licenser") version("+")
@@ -265,6 +271,39 @@ java {
 	targetCompatibility = JavaVersion.VERSION_17
 
 	withSourcesJar()
+}
+
+/**
+ * Drops the "jars" entry (the embedded FrozenLib) from fabric.mod.json.
+ */
+class NestedJarStripper(input: Reader) : FilterReader(
+	StringReader(
+		@Suppress("UNCHECKED_CAST")
+		(JsonSlurper().parseText(input.readText()) as MutableMap<String, Any?>).let {
+			it.remove("jars")
+			JsonOutput.prettyPrint(JsonOutput.toJson(it))
+		}
+	)
+)
+
+// The same mod without the embedded FrozenLib, which crashes on Forge + Sinytra Connector.
+// FrozenLib is optional at runtime, so this jar works on Forge 1.20.1 with Connector and Forgified Fabric API.
+val connectorJar by tasks.registering(Jar::class) {
+	group = "build"
+	description = "Builds a jar for Forge + Sinytra Connector (no embedded FrozenLib)"
+	archiveClassifier.set("forge-connector")
+	val remapped = tasks.named<org.gradle.jvm.tasks.Jar>("remapJar")
+	dependsOn(remapped)
+	from(zipTree(remapped.flatMap { it.archiveFile })) {
+		exclude("META-INF/jars/**")
+		filesMatching("fabric.mod.json") {
+			filter(NestedJarStripper::class.java)
+		}
+	}
+}
+
+tasks.assemble {
+	dependsOn(connectorJar)
 }
 
 tasks.jar {

@@ -49,13 +49,13 @@
   "accessWidener": "simple_copper_pipes.accesswidener",
 
   "depends": {
-    "frozenlib": "${frozenlib_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "java": ">=17"
   },
 
   "suggests": {
+    "frozenlib": "${frozenlib_version}",
     "cloth-config": "*",
     "modmenu": "*"
   },

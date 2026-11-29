@@ -9,6 +9,7 @@ import net.frozenblock.lib.config.api.instance.Config;
 import net.frozenblock.lib.config.clothconfig.FrozenClothConfig;
 import net.lunade.copper.SimpleCopperPipesMain;
 import net.lunade.copper.SimpleCopperPipesSharedConstants;
+import net.lunade.copper.config.FrozenLibConfig;
 import net.lunade.copper.config.SimpleCopperPipesConfig;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,7 @@ public final class SimpleCopperPipesConfigGui {
         var configBuilder = ConfigBuilder.create().setParentScreen(parent).setTitle(text("component.title"));
         var entryBuilder = configBuilder.entryBuilder();
 
-        configBuilder.setSavingRunnable(SimpleCopperPipesConfig.INSTANCE::save);
+        configBuilder.setSavingRunnable(FrozenLibConfig.INSTANCE::save);
 
         var main = configBuilder.getOrCreateCategory(text("main"));
         setupEntries(main, entryBuilder);
@@ -36,8 +37,8 @@ public final class SimpleCopperPipesConfigGui {
         var config = SimpleCopperPipesConfig.get(true);
         var modifiedConfig = SimpleCopperPipesConfig.getWithSync();
         Class<? extends SimpleCopperPipesConfig> clazz = config.getClass();
-        Config<?> configInstance = SimpleCopperPipesConfig.INSTANCE;
-        var defaultConfig = SimpleCopperPipesConfig.INSTANCE.defaultInstance();
+        Config<?> configInstance = FrozenLibConfig.INSTANCE;
+        var defaultConfig = FrozenLibConfig.INSTANCE.defaultInstance();
 
         category.addEntry(
                 FrozenClothConfig.syncedEntry(
