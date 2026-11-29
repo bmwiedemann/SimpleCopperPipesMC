@@ -41,9 +41,12 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Map;
 
 public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedBlock, WeatheringCopper {
 
@@ -52,7 +55,14 @@ public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedB
     public static final EnumProperty<PipeFluid> FLUID = CopperPipeProperties.FLUID;
     public static final BooleanProperty HAS_ELECTRICITY = CopperPipeProperties.HAS_ELECTRICITY;
     public static final BooleanProperty HAS_ITEM = CopperPipeProperties.HAS_ITEM;
+    /**
+     * One property per side, set while this fitting is joined to the block on that side.
+     * Fittings join each other; see {@link #connectsTo(BlockState, Direction, BlockState)}.
+     */
+    public static final Map<Direction, BooleanProperty> CONNECTION_BY_DIRECTION = PipeBlock.PROPERTY_BY_DIRECTION;
+    private static final Direction[] DIRECTIONS = Direction.values();
     private static final VoxelShape FITTING_SHAPE = Block.box(2.5D, 2.5D, 2.5D, 13.5D, 13.5D, 13.5D);
+    private static final VoxelShape[] SHAPES = makeShapes();
     public final int cooldown;
     private final WeatherState weatherState;
 
@@ -60,7 +70,11 @@ public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedB
         super(settings);
         this.weatherState = weatherState;
         this.cooldown = cooldown;
-        this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false).setValue(WATERLOGGED, false).setValue(FLUID, PipeFluid.NONE).setValue(HAS_ELECTRICITY, false).setValue(HAS_ITEM, false));
+        BlockState defaultState = this.stateDefinition.any().setValue(POWERED, false).setValue(WATERLOGGED, false).setValue(FLUID, PipeFluid.NONE).setValue(HAS_ELECTRICITY, false).setValue(HAS_ITEM, false);
+        for (BooleanProperty property : CONNECTION_BY_DIRECTION.values()) {
+            defaultState = defaultState.setValue(property, false);
+        }
+        this.registerDefaultState(defaultState);
     }
 
     public CopperFitting(Properties settings, int cooldown) {
@@ -76,23 +90,81 @@ public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedB
         }
     }
 
+    private static VoxelShape @NotNull [] makeShapes() {
+        VoxelShape[] shapes = new VoxelShape[1 << DIRECTIONS.length];
+        for (int mask = 0; mask < shapes.length; mask++) {
+            VoxelShape shape = FITTING_SHAPE;
+            for (Direction direction : DIRECTIONS) {
+                if ((mask & (1 << direction.get3DDataValue())) != 0) {
+                    shape = Shapes.or(shape, flangeShape(direction));
+                }
+            }
+            shapes[mask] = shape;
+        }
+        return shapes;
+    }
+
+    /**
+     * The flange that joins a fitting to the block on the given side.
+     */
+    @NotNull
+    private static VoxelShape flangeShape(@NotNull Direction direction) {
+        return switch (direction) {
+            case DOWN -> Block.box(3D, 0D, 3D, 13D, 2.5D, 13D);
+            case UP -> Block.box(3D, 13.5D, 3D, 13D, 16D, 13D);
+            case NORTH -> Block.box(3D, 3D, 0D, 13D, 13D, 2.5D);
+            case SOUTH -> Block.box(3D, 3D, 13.5D, 13D, 13D, 16D);
+            case WEST -> Block.box(0D, 3D, 3D, 2.5D, 13D, 13D);
+            case EAST -> Block.box(13.5D, 3D, 3D, 16D, 13D, 13D);
+        };
+    }
+
+    /**
+     * Whether this fitting joins the neighbouring block on the given side.
+     */
+    public boolean connectsTo(@NotNull BlockState blockState, @NotNull Direction direction, @NotNull BlockState neighborState) {
+        return neighborState.getBlock() instanceof CopperFitting;
+    }
+
+    public static boolean isConnected(@NotNull BlockState blockState, @NotNull Direction direction) {
+        BooleanProperty property = CONNECTION_BY_DIRECTION.get(direction);
+        return blockState.hasProperty(property) && blockState.getValue(property);
+    }
+
+    @NotNull
+    private static VoxelShape getFittingShape(@NotNull BlockState blockState) {
+        int mask = 0;
+        for (Direction direction : DIRECTIONS) {
+            if (blockState.getValue(CONNECTION_BY_DIRECTION.get(direction))) {
+                mask |= 1 << direction.get3DDataValue();
+            }
+        }
+        return SHAPES[mask];
+    }
+
     @Override
     @NotNull
     public VoxelShape getShape(BlockState blockState, BlockGetter blockView, BlockPos blockPos, CollisionContext shapeContext) {
-        return FITTING_SHAPE;
+        return getFittingShape(blockState);
     }
 
     @Override
     @NotNull
     public VoxelShape getInteractionShape(BlockState blockState, BlockGetter blockView, BlockPos blockPos) {
-        return FITTING_SHAPE;
+        return getFittingShape(blockState);
     }
 
     @Override
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext itemPlacementContext) {
-        return this.defaultBlockState()
-                .setValue(WATERLOGGED, itemPlacementContext.getLevel().getFluidState(itemPlacementContext.getClickedPos()).getType() == Fluids.WATER)
-                .setValue(POWERED, itemPlacementContext.getLevel().hasNeighborSignal(itemPlacementContext.getClickedPos()));
+        Level level = itemPlacementContext.getLevel();
+        BlockPos blockPos = itemPlacementContext.getClickedPos();
+        BlockState blockState = this.defaultBlockState()
+                .setValue(WATERLOGGED, level.getFluidState(blockPos).getType() == Fluids.WATER)
+                .setValue(POWERED, level.hasNeighborSignal(blockPos));
+        for (Direction direction : DIRECTIONS) {
+            blockState = blockState.setValue(CONNECTION_BY_DIRECTION.get(direction), this.connectsTo(blockState, direction, level.getBlockState(blockPos.relative(direction))));
+        }
+        return blockState;
     }
 
     @Override
@@ -107,7 +179,29 @@ public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedB
                 electricity = true;
             }
         }
-        return blockState.setValue(HAS_ELECTRICITY, electricity);
+        return blockState
+                .setValue(CONNECTION_BY_DIRECTION.get(direction), this.connectsTo(blockState, direction, blockState2))
+                .setValue(HAS_ELECTRICITY, electricity);
+    }
+
+    @Override
+    @NotNull
+    public BlockState rotate(@NotNull BlockState blockState, @NotNull Rotation rotation) {
+        BlockState rotated = blockState;
+        for (Direction direction : DIRECTIONS) {
+            rotated = rotated.setValue(CONNECTION_BY_DIRECTION.get(rotation.rotate(direction)), blockState.getValue(CONNECTION_BY_DIRECTION.get(direction)));
+        }
+        return rotated;
+    }
+
+    @Override
+    @NotNull
+    public BlockState mirror(@NotNull BlockState blockState, @NotNull Mirror mirror) {
+        BlockState mirrored = blockState;
+        for (Direction direction : DIRECTIONS) {
+            mirrored = mirrored.setValue(CONNECTION_BY_DIRECTION.get(mirror.mirror(direction)), blockState.getValue(CONNECTION_BY_DIRECTION.get(direction)));
+        }
+        return mirrored;
     }
 
     @Override
@@ -133,11 +227,16 @@ public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedB
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, BlockState blockState, BlockEntityType<T> blockEntityType) {
         if (!level.isClientSide) {
-            return createTickerHelper(blockEntityType, RegisterBlockEntities.COPPER_FITTING_ENTITY, (level1, blockPos, blockState1, copperFittingEntity) ->
+            return createTickerHelper(blockEntityType, this.getFittingEntityType(), (level1, blockPos, blockState1, copperFittingEntity) ->
                     copperFittingEntity.serverTick(level1, blockPos, blockState1)
             );
         }
         return null;
+    }
+
+    @NotNull
+    protected BlockEntityType<? extends CopperFittingEntity> getFittingEntityType() {
+        return RegisterBlockEntities.COPPER_FITTING_ENTITY;
     }
 
     @Override
@@ -193,6 +292,7 @@ public class CopperFitting extends BaseEntityBlock implements SimpleWaterloggedB
     @Override
     protected void createBlockStateDefinition(@NotNull StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(WATERLOGGED, POWERED, FLUID, HAS_ELECTRICITY, HAS_ITEM);
+        CONNECTION_BY_DIRECTION.values().forEach(builder::add);
     }
 
     @Override

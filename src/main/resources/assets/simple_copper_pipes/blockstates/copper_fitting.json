@@ -1,7 +1,62 @@
 {
-  "variants": {
-    "": {
-      "model": "simple_copper_pipes:block/copper_fitting"
+  "multipart": [
+    {
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting_connector"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting_connector",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting_connector",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting_connector",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting_connector",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "simple_copper_pipes:block/copper_fitting_connector",
+        "x": 90
+      }
     }
-  }
+  ]
 }

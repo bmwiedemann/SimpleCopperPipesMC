@@ -160,6 +160,13 @@ public class AbstractSimpleCopperBlockEntity extends RandomizableContainerBlockE
         return true;
     }
 
+    /**
+     * Like {@link #canAcceptMoveableNbt(MOVE_TYPE, Direction, BlockState)}, but for one piece of data.
+     */
+    public boolean canAcceptMoveableNbt(MOVE_TYPE moveType, Direction moveDirection, BlockState fromState, MoveablePipeDataHandler.SaveableMovablePipeNbt nbt) {
+        return this.canAcceptMoveableNbt(moveType, moveDirection, fromState);
+    }
+
     public boolean canMoveNbtInDirection(Direction direction, BlockState blockState) {
         return true;
     }
@@ -186,9 +193,9 @@ public class AbstractSimpleCopperBlockEntity extends RandomizableContainerBlockE
                         BlockState state = serverLevel.getBlockState(newPos);
                         BlockEntity entity = serverLevel.getBlockEntity(newPos);
                         if (entity instanceof AbstractSimpleCopperBlockEntity copperEntity) {
-                            if (copperEntity.canAcceptMoveableNbt(this.moveType, direction, blockState)) {
+                            {
                                 for (MoveablePipeDataHandler.SaveableMovablePipeNbt nbt : nbtList) {
-                                    if (nbt.getShouldMove() && (!nbt.getCanOnlyGoThroughOnePipe() || !usedNbts.contains(nbt)) && nbt.canMove(serverLevel, newPos, state, copperEntity)) {
+                                    if (copperEntity.canAcceptMoveableNbt(this.moveType, direction, blockState, nbt) && nbt.getShouldMove() && (!nbt.getCanOnlyGoThroughOnePipe() || !usedNbts.contains(nbt)) && nbt.canMove(serverLevel, newPos, state, copperEntity)) {
                                         MoveablePipeDataHandler.SaveableMovablePipeNbt onMove;
                                         if (nbt.getShouldCopy()) {
                                             onMove = nbt.copyOf();
@@ -197,6 +204,16 @@ public class AbstractSimpleCopperBlockEntity extends RandomizableContainerBlockE
                                         }
                                         copperEntity.moveablePipeDataHandler.setMoveablePipeNbt(nbt.getNbtID(), onMove);
                                         onMove.onMove(serverLevel, newPos, state, copperEntity);
+                                        if (this.moveType == MOVE_TYPE.FROM_FITTING && copperEntity.moveType == MOVE_TYPE.FROM_FITTING && onMove != nbt) {
+                                            // A fitting restores what a pipe hands it to full strength.
+                                            // Between joined fittings it has to weaken instead, or it would bounce back and forth forever.
+                                            double strength = nbt.getVec3d().x() - 1;
+                                            onMove.vec3d = new Vec3(strength, 0, 0);
+                                            if (strength <= 0) {
+                                                onMove.shouldSave = false;
+                                                onMove.shouldMove = false;
+                                            }
+                                        }
                                         if (!usedNbts.contains(nbt)) {
                                             usedNbts.add(nbt);
                                         }

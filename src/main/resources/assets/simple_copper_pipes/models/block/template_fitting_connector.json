@@ -1,0 +1,68 @@
+{
+  "parent": "block/block",
+  "elements": [
+    {
+      "name": "flange",
+      "from": [
+        3,
+        3,
+        0
+      ],
+      "to": [
+        13,
+        13,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            12,
+            10
+          ],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.5,
+            10
+          ],
+          "texture": "#front"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            0,
+            0,
+            10
+          ],
+          "texture": "#front"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0,
+            0,
+            10
+          ],
+          "rotation": 90,
+          "texture": "#front"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.5,
+            10
+          ],
+          "rotation": 90,
+          "texture": "#front"
+        }
+      }
+    }
+  ]
+}
