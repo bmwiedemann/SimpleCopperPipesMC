@@ -1,5 +1,5 @@
 plugins {
-	id("fabric-loom") version("+")
+	id("fabric-loom") version("1.8.+")
 	id("org.quiltmc.gradle.licenser") version("+")
 	id("org.ajoberstar.grgit") version("+")
 	id("com.modrinth.minotaur") version("+")
@@ -75,6 +75,14 @@ loom {
 
 			ideConfigGenerated(true)
 			runDir = "build/datagen"
+		}
+
+		register("gametest") {
+			server()
+			name("Game Test")
+			vmArg("-Dfabric-api.gametest")
+			vmArg("-Dfabric-api.gametest.report-file=${layout.buildDirectory.get()}/gametest/junit.xml")
+			runDir = "build/gametest"
 		}
 
 		named("client") {
