@@ -32,6 +32,16 @@ public final class SimpleCopperPipesBlockLootProvider extends FabricBlockLootTab
 		this.dropSelf(RegisterBlocks.WAXED_EXPOSED_COPPER_FITTING);
 		this.dropSelf(RegisterBlocks.WAXED_WEATHERED_COPPER_FITTING);
 		this.dropSelf(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING);
+
+		this.dropSelf(RegisterBlocks.COPPER_FILTER);
+		this.dropSelf(RegisterBlocks.EXPOSED_COPPER_FILTER);
+		this.dropSelf(RegisterBlocks.WEATHERED_COPPER_FILTER);
+		this.dropSelf(RegisterBlocks.OXIDIZED_COPPER_FILTER);
+
+		this.dropSelf(RegisterBlocks.WAXED_COPPER_FILTER);
+		this.dropSelf(RegisterBlocks.WAXED_EXPOSED_COPPER_FILTER);
+		this.dropSelf(RegisterBlocks.WAXED_WEATHERED_COPPER_FILTER);
+		this.dropSelf(RegisterBlocks.WAXED_OXIDIZED_COPPER_FILTER);
 	}
 
 }

@@ -35,7 +35,15 @@ public final class SimpleCopperPipesItemTagProvider extends FabricTagProvider.It
 				.add(RegisterBlocks.WAXED_COPPER_FITTING.asItem())
 				.add(RegisterBlocks.WAXED_EXPOSED_COPPER_FITTING.asItem())
 				.add(RegisterBlocks.WAXED_WEATHERED_COPPER_FITTING.asItem())
-				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING.asItem());
+				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING.asItem())
+				.add(RegisterBlocks.COPPER_FILTER.asItem())
+				.add(RegisterBlocks.EXPOSED_COPPER_FILTER.asItem())
+				.add(RegisterBlocks.WEATHERED_COPPER_FILTER.asItem())
+				.add(RegisterBlocks.OXIDIZED_COPPER_FILTER.asItem())
+				.add(RegisterBlocks.WAXED_COPPER_FILTER.asItem())
+				.add(RegisterBlocks.WAXED_EXPOSED_COPPER_FILTER.asItem())
+				.add(RegisterBlocks.WAXED_WEATHERED_COPPER_FILTER.asItem())
+				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FILTER.asItem());
 
 		this.getOrCreateTagBuilder(SimpleCopperPipesItemTags.IGNORES_COPPER_PIPE_MENU)
 				.addOptionalTag(SimpleCopperPipesItemTags.COPPER_PIPES)

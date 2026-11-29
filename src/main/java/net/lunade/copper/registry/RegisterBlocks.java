@@ -3,6 +3,7 @@ package net.lunade.copper.registry;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.lunade.copper.SimpleCopperPipesSharedConstants;
+import net.lunade.copper.blocks.CopperFilter;
 import net.lunade.copper.blocks.CopperFitting;
 import net.lunade.copper.blocks.CopperPipe;
 import net.minecraft.core.Registry;
@@ -35,6 +36,15 @@ public final class RegisterBlocks {
     public static final Block WAXED_WEATHERED_COPPER_FITTING = new CopperFitting(BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_STEM).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 0);
     public static final Block WAXED_OXIDIZED_COPPER_FITTING = new CopperFitting(BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 0);
 
+    public static final Block COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.UNAFFECTED, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 1);
+    public static final Block EXPOSED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.EXPOSED, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 1);
+    public static final Block WEATHERED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.WEATHERED, BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_STEM).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 1);
+    public static final Block OXIDIZED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.OXIDIZED, BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 1);
+    public static final Block WAXED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.UNAFFECTED, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 0);
+    public static final Block WAXED_EXPOSED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.UNAFFECTED, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 0);
+    public static final Block WAXED_WEATHERED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.UNAFFECTED, BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_STEM).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 0);
+    public static final Block WAXED_OXIDIZED_COPPER_FILTER = new CopperFilter(WeatheringCopper.WeatherState.UNAFFECTED, BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.COPPER), 0);
+
     public static void register() {
         //PIPES
 
@@ -60,6 +70,18 @@ public final class RegisterBlocks {
         registerBlock(WAXED_WEATHERED_COPPER_FITTING, id("waxed_weathered_copper_fitting"));
         registerBlock(WAXED_OXIDIZED_COPPER_FITTING, id("waxed_oxidized_copper_fitting"));
 
+        //FILTERS
+
+        registerBlock(COPPER_FILTER, id("copper_filter"));
+        registerBlock(EXPOSED_COPPER_FILTER, id("exposed_copper_filter"));
+        registerBlock(WEATHERED_COPPER_FILTER, id("weathered_copper_filter"));
+        registerBlock(OXIDIZED_COPPER_FILTER, id("oxidized_copper_filter"));
+        //WAXED
+        registerBlock(WAXED_COPPER_FILTER, id("waxed_copper_filter"));
+        registerBlock(WAXED_EXPOSED_COPPER_FILTER, id("waxed_exposed_copper_filter"));
+        registerBlock(WAXED_WEATHERED_COPPER_FILTER, id("waxed_weathered_copper_filter"));
+        registerBlock(WAXED_OXIDIZED_COPPER_FILTER, id("waxed_oxidized_copper_filter"));
+
         OxidizableBlocksRegistry.registerOxidizableBlockPair(COPPER_PIPE, EXPOSED_COPPER_PIPE);
         OxidizableBlocksRegistry.registerOxidizableBlockPair(EXPOSED_COPPER_PIPE, WEATHERED_COPPER_PIPE);
         OxidizableBlocksRegistry.registerOxidizableBlockPair(WEATHERED_COPPER_PIPE, OXIDIZED_COPPER_PIPE);
@@ -77,6 +99,15 @@ public final class RegisterBlocks {
         OxidizableBlocksRegistry.registerWaxableBlockPair(EXPOSED_COPPER_FITTING, WAXED_EXPOSED_COPPER_FITTING);
         OxidizableBlocksRegistry.registerWaxableBlockPair(WEATHERED_COPPER_FITTING, WAXED_WEATHERED_COPPER_FITTING);
         OxidizableBlocksRegistry.registerWaxableBlockPair(OXIDIZED_COPPER_FITTING, WAXED_OXIDIZED_COPPER_FITTING);
+
+        OxidizableBlocksRegistry.registerOxidizableBlockPair(COPPER_FILTER, EXPOSED_COPPER_FILTER);
+        OxidizableBlocksRegistry.registerOxidizableBlockPair(EXPOSED_COPPER_FILTER, WEATHERED_COPPER_FILTER);
+        OxidizableBlocksRegistry.registerOxidizableBlockPair(WEATHERED_COPPER_FILTER, OXIDIZED_COPPER_FILTER);
+
+        OxidizableBlocksRegistry.registerWaxableBlockPair(COPPER_FILTER, WAXED_COPPER_FILTER);
+        OxidizableBlocksRegistry.registerWaxableBlockPair(EXPOSED_COPPER_FILTER, WAXED_EXPOSED_COPPER_FILTER);
+        OxidizableBlocksRegistry.registerWaxableBlockPair(WEATHERED_COPPER_FILTER, WAXED_WEATHERED_COPPER_FILTER);
+        OxidizableBlocksRegistry.registerWaxableBlockPair(OXIDIZED_COPPER_FILTER, WAXED_OXIDIZED_COPPER_FILTER);
     }
 
     public static ResourceLocation id(String path) {

@@ -32,7 +32,8 @@
       "net.lunade.copper.SimpleCopperPipesClient"
     ],
     "fabric-gametest": [
-      "net.lunade.copper.gametest.SimpleCopperPipesGameTest"
+      "net.lunade.copper.gametest.SimpleCopperPipesGameTest",
+      "net.lunade.copper.gametest.CopperFilterGameTest"
     ],
     "fabric-datagen": [
       "net.lunade.copper.datagen.SimpleCopperPipesDataGenerator"

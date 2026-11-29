@@ -48,6 +48,11 @@ public class V3438Mixin {
                 SimpleCopperPipesSharedConstants.id("copper_fitting").toString(),
                 () -> DSL.optionalFields("Items", DSL.list(References.ITEM_STACK.in(schema)))
         );
+        schema.register(
+                map,
+                SimpleCopperPipesSharedConstants.id("copper_filter").toString(),
+                () -> DSL.optionalFields("Items", DSL.list(References.ITEM_STACK.in(schema)))
+        );
         return map;
     }
 }

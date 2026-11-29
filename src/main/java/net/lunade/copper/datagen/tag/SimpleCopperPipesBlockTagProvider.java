@@ -42,7 +42,15 @@ public final class SimpleCopperPipesBlockTagProvider extends FabricTagProvider.B
 				.add(RegisterBlocks.WAXED_COPPER_FITTING)
 				.add(RegisterBlocks.WAXED_EXPOSED_COPPER_FITTING)
 				.add(RegisterBlocks.WAXED_WEATHERED_COPPER_FITTING)
-				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING);
+				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING)
+				.add(RegisterBlocks.COPPER_FILTER)
+				.add(RegisterBlocks.EXPOSED_COPPER_FILTER)
+				.add(RegisterBlocks.WEATHERED_COPPER_FILTER)
+				.add(RegisterBlocks.OXIDIZED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_EXPOSED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_WEATHERED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FILTER);
 
 		this.getOrCreateTagBuilder(SimpleCopperPipesBlockTags.WAXED)
 				.add(RegisterBlocks.WAXED_COPPER_PIPE)
@@ -52,7 +60,11 @@ public final class SimpleCopperPipesBlockTagProvider extends FabricTagProvider.B
 				.add(RegisterBlocks.WAXED_COPPER_FITTING)
 				.add(RegisterBlocks.WAXED_EXPOSED_COPPER_FITTING)
 				.add(RegisterBlocks.WAXED_WEATHERED_COPPER_FITTING)
-				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING);
+				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING)
+				.add(RegisterBlocks.WAXED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_EXPOSED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_WEATHERED_COPPER_FILTER)
+				.add(RegisterBlocks.WAXED_OXIDIZED_COPPER_FILTER);
 
 		this.getOrCreateTagBuilder(SimpleCopperPipesBlockTags.SILENT_PIPES);
 

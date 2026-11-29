@@ -2,6 +2,7 @@ package net.lunade.copper.registry;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.lunade.copper.SimpleCopperPipesSharedConstants;
+import net.lunade.copper.blocks.block_entity.CopperFilterEntity;
 import net.lunade.copper.blocks.block_entity.CopperFittingEntity;
 import net.lunade.copper.blocks.block_entity.CopperPipeEntity;
 import net.minecraft.core.Registry;
@@ -47,5 +48,17 @@ public final class RegisterBlockEntities {
             RegisterBlocks.WAXED_OXIDIZED_COPPER_FITTING
     );
 
+    public static final BlockEntityType<CopperFilterEntity> COPPER_FILTER_ENTITY = register(
+            "copper_filter",
+            CopperFilterEntity::new,
+            RegisterBlocks.COPPER_FILTER,
+            RegisterBlocks.EXPOSED_COPPER_FILTER,
+            RegisterBlocks.WEATHERED_COPPER_FILTER,
+            RegisterBlocks.OXIDIZED_COPPER_FILTER,
+            RegisterBlocks.WAXED_COPPER_FILTER,
+            RegisterBlocks.WAXED_EXPOSED_COPPER_FILTER,
+            RegisterBlocks.WAXED_WEATHERED_COPPER_FILTER,
+            RegisterBlocks.WAXED_OXIDIZED_COPPER_FILTER
+    );
 
 }

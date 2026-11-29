@@ -31,6 +31,7 @@ public class SimpleCopperPipesMain implements ModInitializer {
         SimpleCopperPipesConfig.get();
         RegisterBlocks.register();
         RegisterBlockEntities.init();
+        RegisterMenus.init();
         RegisterSoundEvents.init();
         RegisterStats.init();
 

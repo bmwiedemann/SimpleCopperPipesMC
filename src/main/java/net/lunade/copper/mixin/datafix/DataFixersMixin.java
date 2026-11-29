@@ -35,6 +35,7 @@ public class DataFixersMixin {
         Schema schema = original.call(builder, version, factory);
         builder.addFixer(new AddNewChoices(schema, SimpleCopperPipesSharedConstants.id("copper_pipe").toString(), References.BLOCK_ENTITY));
         builder.addFixer(new AddNewChoices(schema, SimpleCopperPipesSharedConstants.id("copper_fitting").toString(), References.BLOCK_ENTITY));
+        builder.addFixer(new AddNewChoices(schema, SimpleCopperPipesSharedConstants.id("copper_filter").toString(), References.BLOCK_ENTITY));
         return schema;
     }
 

@@ -80,5 +80,37 @@ public class SimpleCopperPipesRecipeProvider extends FabricRecipeProvider {
 				.requires(Items.HONEYCOMB)
 				.unlockedBy(RecipeProvider.getHasName(RegisterBlocks.OXIDIZED_COPPER_FITTING), RecipeProvider.has(RegisterBlocks.OXIDIZED_COPPER_FITTING))
 				.save(consumer);
+
+		// FILTERS
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RegisterBlocks.COPPER_FILTER)
+				.requires(RegisterBlocks.COPPER_FITTING)
+				.requires(Items.IRON_BARS)
+				.unlockedBy(RecipeProvider.getHasName(RegisterBlocks.COPPER_FITTING), RecipeProvider.has(RegisterBlocks.COPPER_FITTING))
+				.save(consumer);
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RegisterBlocks.WAXED_COPPER_FILTER)
+				.requires(RegisterBlocks.COPPER_FILTER)
+				.requires(Items.HONEYCOMB)
+				.unlockedBy(RecipeProvider.getHasName(RegisterBlocks.COPPER_FILTER), RecipeProvider.has(RegisterBlocks.COPPER_FILTER))
+				.save(consumer);
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RegisterBlocks.WAXED_EXPOSED_COPPER_FILTER)
+				.requires(RegisterBlocks.EXPOSED_COPPER_FILTER)
+				.requires(Items.HONEYCOMB)
+				.unlockedBy(RecipeProvider.getHasName(RegisterBlocks.EXPOSED_COPPER_FILTER), RecipeProvider.has(RegisterBlocks.EXPOSED_COPPER_FILTER))
+				.save(consumer);
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RegisterBlocks.WAXED_WEATHERED_COPPER_FILTER)
+				.requires(RegisterBlocks.WEATHERED_COPPER_FILTER)
+				.requires(Items.HONEYCOMB)
+				.unlockedBy(RecipeProvider.getHasName(RegisterBlocks.WEATHERED_COPPER_FILTER), RecipeProvider.has(RegisterBlocks.WEATHERED_COPPER_FILTER))
+				.save(consumer);
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RegisterBlocks.WAXED_OXIDIZED_COPPER_FILTER)
+				.requires(RegisterBlocks.OXIDIZED_COPPER_FILTER)
+				.requires(Items.HONEYCOMB)
+				.unlockedBy(RecipeProvider.getHasName(RegisterBlocks.OXIDIZED_COPPER_FILTER), RecipeProvider.has(RegisterBlocks.OXIDIZED_COPPER_FILTER))
+				.save(consumer);
 	}
 }
