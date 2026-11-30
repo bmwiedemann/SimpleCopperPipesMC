@@ -103,6 +103,8 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
 		this.dispenseShotPower = dispenseShotPower;
 		this.registerDefaultState(this.stateDefinition.any()
 			.setValue(FACING, Direction.DOWN)
+			.setValue(FRONT_CONNECTED, false)
+			.setValue(BACK_CONNECTED, false)
 			.setValue(SMOOTH, false)
 			.setValue(WATERLOGGED, false)
 			.setValue(FLUID, PipeFluid.NONE)
